@@ -68,7 +68,8 @@ on post-fs-data
     mkdir /tombstones/lpass 0771 system system
     mkdir /tombstones/wcnss 0771 system system
     mkdir /tombstones/dsps 0771 system system
-    mkdir /data/misc/hbtp 0750 system system
+    mkdir /data/vendor/hbtp 0750 system system
+    mkdir /data/misc/qvr 0770 system system
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
@@ -120,7 +121,7 @@ on boot
    insmod /system/lib/modules/msm-vidc-table-gov.ko
 
 #Load WLAN driver
-   insmod /vendor/lib/modules/qca_cld3/qca_cld3_wlan.ko
+   insmod /vendor/lib/modules/qca_cld3_wlan.ko
 
 #Peripheral manager
 service per_mgr /vendor/bin/pm-service
@@ -143,6 +144,7 @@ on property:sys.shutdown.requested=*
 
 on charger
     start hvdcp_opti
+    setprop sys.usb.configfs 1
 
 #on post-fs
 #    export LD_PRELOAD /vendor/lib/libNimsWrap.so
@@ -349,7 +351,7 @@ service pd_mapper /system/vendor/bin/pd-mapper
 #service gnss-svcd /system/vendor/bin/gnss.qca1530.sh start
 #   class late_start
 #   user root
-#   group gps system qcom_diag diag log inet net_raw
+#   group gps system oem_2901 diag log inet net_raw
 #   disabled
 
 on property:vendor.ims.QMI_DAEMON_STATUS=1
@@ -431,3 +433,9 @@ service hvdcp_opti /system/vendor/bin/hvdcp_opti
     class main
     user root
     group system wakelock
+
+service qvrd /system/bin/qvrservice
+    class late_start
+    user system
+    group system camera graphics
+    socket qvrservice stream 0666 system system
