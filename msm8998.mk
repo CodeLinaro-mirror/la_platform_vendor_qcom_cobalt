@@ -1,3 +1,4 @@
+ALLOW_MISSING_DEPENDENCIES := true
 TARGET_USES_AOSP := false
 TARGET_USES_QCOM_BSP := false
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8998/overlay
@@ -109,7 +110,7 @@ PRODUCT_PACKAGES += telephony-ext
 ifneq ($(strip $(QCPATH)),)
 #PRODUCT_BOOT_JARS += WfdCommon
 #Android oem shutdown hook
-PRODUCT_BOOT_JARS += oem-services
+#PRODUCT_BOOT_JARS += oem-services
 endif
 
 # system prop for Bluetooth SOC type
