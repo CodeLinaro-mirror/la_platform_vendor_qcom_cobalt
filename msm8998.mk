@@ -26,12 +26,6 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 endif
 
 TARGET_KERNEL_VERSION := 4.4
-TARGET_USES_NQ_NFC := false
-
-ifeq ($(TARGET_USES_NQ_NFC),true)
-PRODUCT_COPY_FILES += \
-    device/qcom/common/nfc/libnfc-brcm.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf
-endif
 
 BOARD_FRP_PARTITION_NAME :=frp
 
@@ -124,6 +118,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := vendor/qcom/opensource/core-utils/
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8998/msm8998.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/msm8998/msm8998.mk
 
 USE_CUSTOM_AUDIO_POLICY := 0
 
@@ -263,9 +258,11 @@ PRODUCT_PACKAGES += update_engine \
 		    update_engine_client \
 		    update_verifier \
 		    bootctrl.msm8998 \
-		    brillo_update_payload \
 		    android.hardware.boot@1.0-impl \
 		    android.hardware.boot@1.0-service
+
+PRODUCT_HOST_PACKAGES += \
+  brillo_update_payload
 
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
@@ -339,6 +336,10 @@ WLAN_BRINGUP_NEW_SP := true
 DISP_BRINGUP_NEW_SP := true
 CAM_BRINGUP_NEW_SP := true
 SEC_USERSPACE_BRINGUP_NEW_SP := true
+
+# Enable telephpony ims feature
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 ###################################################################################
 # This is the End of target.mk file.
