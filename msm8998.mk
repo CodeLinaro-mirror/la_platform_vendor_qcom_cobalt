@@ -261,7 +261,8 @@ PRODUCT_AAPT_CONFIG += xlarge large
 #for wlan
 PRODUCT_PACKAGES += \
 	wificond \
-	wifilogd
+	wifilogd \
+	wifilearner
 
 ifeq ($(ENABLE_AB), true)
 #A/B related packages
