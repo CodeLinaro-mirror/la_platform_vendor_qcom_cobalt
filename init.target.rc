@@ -74,6 +74,8 @@ on post-fs-data
     mkdir /mnt/vendor/persist/audio 0770 audio audio
     mkdir /mnt/vendor/persist/audio/dolby 0770 audio audio
     chown audio audio /mnt/vendor/persist/audio/silence.ac3
+    # Create directory for ecref audio
+    mkdir /data/vendor/misc/audio 0770 audio audio
 
     rm -rf /mnt/vendor/persist/audio/foobar_111
     on property:vendor.audio.qap.restorecon=1
