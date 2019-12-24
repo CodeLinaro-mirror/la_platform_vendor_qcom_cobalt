@@ -62,6 +62,9 @@ media.settings.xml=/vendor/etc/media_profiles_vendor.xml
 vendor.mm.enable.qcom_parser=13631487
 persist.mm.enable.prefetch=true
 
+# disable PQ feature by default
+vendor.vidc.enc.disable.pq=true
+
 #prefer HW codec over SW for thumbnail
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
