@@ -128,6 +128,11 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
 #        $(PRODUCT_PACKAGE_OVERLAYS)
 
+
+# HDR tonemapping configuration file
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8998/hdr_tm_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/hdr_tm_config.xml
+
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
     device/qcom/msm8998/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
